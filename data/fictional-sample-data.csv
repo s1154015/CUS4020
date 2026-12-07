@@ -1,7 +1,0 @@
-record_id,collection_name,item_type,estimated_year,number_of_pagodas
-SAMPLE-001,Imaginary Temple A,Wooden pagoda,770,12
-SAMPLE-002,Imaginary Temple B,Wooden pagoda,775,8
-SAMPLE-003,Imaginary Temple C,Wooden pagoda,780,15
-SAMPLE-004,Imaginary Temple D,Wooden pagoda,785,3
-SAMPLE-005,Imaginary Temple E,Wooden pagoda,790,21
-SAMPLE-006,Imaginary Temple F,Wooden pagoda,795,6
