@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- Page setup: change the browser-tab title here and the visible project heading below. -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CUS4020 Final Project Assignment</title>
+  <style>
+    /* Page layout: adjust the font, reading width, and spacing here. */
+    body { max-width: 850px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif; line-height: 1.5; }
+    img { max-width: 100%; height: auto; }
+    figure { margin: 1rem 0; }
+    /* Figure frames and chart appearance: adjust borders, colors, and spacing. */
+    .chart-figure { border: 1px solid #777; padding: 1rem; margin: 2rem 0; }
+    .chart-figure figcaption { font-weight: bold; margin-bottom: 1rem; }
+    .chart-svg { display: block; width: 100%; height: auto; font-family: sans-serif; }
+    .bar-mark { fill: #28679c; }
+    .bar-mark:hover, .bar-mark:focus { fill: #a34413; }
+    .plot-point { fill: #28679c; stroke: white; stroke-width: 2; }
+    .plot-point:hover, .plot-point:focus { fill: #a34413; stroke: #222; }
+  </style>
+</head>
+<body>
+  <!-- Visible project title. Replace the sample title with your own. -->
+  <h1>Beyond Surface Gentleness: Detecting Implicit Moralization in the 1812 and 1857 Editions of the Brothers Grimm's Fairy Tales</h1>
+
+  <!-- Introduction: introduce your topic. Add paragraphs using <p>...</p>. -->
+  <section>
+    <h2>Introduction</h2>
+    <p style="text-indent: 40px;">The <em>Kinder- und Hausmärchen</em> (Children's and Household Tales) stands as a canonical text shaped by decades of continuous revision. Wilhelm Grimm repeatedly revised the tales between the 1812 first edition and the 1857 final edition.</p>
+    <p style="text-indent: 40px;">This study selects these two specific editions to capture the full trajectory of Wilhelm's editorial interventions through moralisation, using Jack Zipes's authoritative English translations to ensure accurate comparative analysis of the textual shifts. Conventional scholars assume that the 1857 edition served merely to sanitise the tales, rendering them gentler, more positive and heavily moralised for the nursery. However, our preliminary sentiment analysis challenges this assumption. While we compare 159 parallel stories in the two editions, the overall and tale-by-tale sentiment arcs remain nearly identical to those of the 1812 edition, both fluctuating minimally around a neutral score. This lack of aggregate sentiment change indicates that the moralising intervention left less discernible trace at the surface level of emotional polarity.</p>
+    <p style="text-indent: 40px;">Therefore, we argue that the 1857 edition does not merely remove cruel content or amplify positive sentiment. Instead, they subtly restructure moral attribution and redistribute moral responsibility through implicit moralisation. To uncover these hidden mechanisms, this study adopts a mixed-method approach. We integrate computational VADER sentiment analysis to identify negative sentiment valleys, Semantic Role Labeling (SRL) to track shifts in agency and moral blame (ARG0 and ARG1) and character network analysis to visualise changing relationships. These computational findings are subsequently validated through sentence-level qualitative close reading, revealing how implicit moralisation is carried out through the adaptation of agency and characters.</p>
+  </section>
+
+  <!-- Research question: state the question your project investigates. -->
+  <section>
+    <h2>Research Question</h2>
+    <p style="text-indent: 40px;">This study investigates how moralization evolved from the 1812 first edition to the 1857 final edition of the Brothers Grimm's fairy tales translated by Jack Zipes. Specifically, our group categorizes moralization into two distinct dimensions: didactic and implicit moralisation. Conventional views often assume that the revised edition became more sanitized and heavily moralized. To critically argue this assumption, we examine both versions through two particular research questions:</p>
+    <ul>
+      <li>RQ1: To what extent do the two editions differ in overt didactic content? If there is no significant discrepancy in didactic moralization, what subtle mechanisms of implicit moralization emerge within negative sentiment valleys in the 1857 edition?</li>
+      <li>RQ2: How can VADER sentiment analysis, semantic role labeling (SRL) character network analysis and close reading identify shifts in character presence and direct speech, plot agency and blame allocation, and linguistic causal framing that underpin these moral revisions?</li>
+    </ul>
+    <p>Together, these two questions guide our inquiry into how the 1857 revised edition reshapes moralisation and reallocates accountability beneath a seemingly consistent narrative and emotional surface.</p>
+  </section>
+
+  <!-- Previous research: summarize relevant scholarship and cite your sources. -->
+  <section>
+    <h2>Previous Researches & Research Background</h2>
+    <p style="text-indent: 40px;">Compared with the 1812 original version, traditional scholars of the Brothers Grimm have demonstrated that the revised 1857 edition added bourgeois moralization, especially regarding domestic ethics and gender discipline. For instance, Zipes (2002) observes that Wilhelm Grimm reshaped oral folktales to instill nineteenth-century middle-class family norms and Christian obedience. Moreover, Tatar (2003) argues that later revisions sanitized maternal cruelty and sexual taboos while intensifying moral punishment against ethical rules violators. According to gender roles, Bottigheimer (1987) further reveals how Grimm cut virtuous heroines' direct speech to praise female silence as morally well-behaved. While these influential studies uncover crucial ideological transformations, they only rely on selective manual reading and qualitative interpretation, which lacks quantitative verification to effectively support their conclusions.</p>
+    <p style="text-indent: 40px;">To evaluate moral discipline computationally, researchers must distinguish between explicit and implicit moralization. Within ideological frameworks of children's literature (Hollindale, 1988; Stephens, 1992), explicit moralization operates overtly through direct didactic lessons and evaluative commentary on the textual surface. In contrast, implicit moralization works covertly through character relationships, narrative sequences, and subtle linguistic choices. Since explicit moralization heavily depends on positive or negative evaluative language (e.g., vocabulary signaling virtue, wickedness, or emotional warmth), VADER sentiment analysis provides an empirical test (Hutto & Gilbert, 2014). It can effectively measure surface-level lexical valence and emotional intensity across sentences to directly capture overt tonal shifts. However, relying on sentiment analysis alone cannot verify implicit moralization because VADER scores emotional words in isolation from their surrounding context. Consequently, it lacks the capacity to perceive subtle contextual shifts in expressive logic or recognize the specific targets those emotional terms describe.</p>
+    <p style="text-indent: 40px;">The above two fields of research point to a clear methodological gap. On the one hand, traditional Grimm scholarship uncovers important moral shifts through qualitative reading without broad quantitative verification. On the other hand, standalone sentiment analysis tracks surface emotions at a general scale but misses the context, character targets, and subtle logic behind implicit moralization. To bridge this gap, our study combines VADER sentiment analysis with Semantic Role Labeling (SRL), character network analysis, and targeted close reading. Through this mixed approach, we examine how the 1857 edition reshapes moral discipline across character, plot, and language.</p>
+  </section>
+
+  <!-- Data and methods: explain your own data sources, selection, and analysis. -->
+  <section>
+    <h2>Data and Methods</h2>
+    <p style="text-indent: 40px;">Our study draws on parallel English translations of all 159 overlapping tales from the 1812 and 1857 editions of <em>Brothers Grimm's Fairy Tales</em>. We constructed and merged datasets, aligning these parallel stories to facilitate plot comparisons across editions. To examine how moralisation in the 1857 edition was achieved through adaptation, we focused on character as an aspect and investigated how differences in storytelling methods gave rise to the changes in character.</p>
+    <p style="text-indent: 40px;">Initially, the VADER sentiment analysis tool was applied to generate the overall sentiment arc, the tale-by-tale sentiment arcs and the sentence level VADER scores for both editions. After gaining the overall sentiment arcs of two editions of Brother's Grimm fairy tales through VADER sentiment analysis, we then identified negative sentiment valleys within the tale-by-tale sentiment arcs to examine whether any implicit and subtle moralisation is presented in the 1857 edition. These low points frequently occur in plot segments involving misfortune, conflict or punishment, which are precisely the position to register moralisation. Subsequently, we mapped each low point onto the specific sentences of the story using the VADER score of every sentence as supporting evidence and extracted all sentences falling within the negative sentiment valleys for closer analysis.</p>
+    <p style="text-indent: 40px;">Furthermore, we employed Semantic Role Labeling (SRL) to annotate predicate-argument structures and extract agents (ARG0) and patients (ARG1), thereby comparing who bears moral blame across the two editions. In parallel, we constructed character networks to examine changes in character relationships between the 1812 and 1857 editions, demonstrating how character relationships shift alongside changes in action initiators and moral blame. Combining Semantic Role Labeling with character network graphs allows us to illustrate who is acting, what the character relationships are, and how moral condemnation is distributed in the key plots of the two editions.</p>
+    <p style="text-indent: 40px;">Eventually, informed by SRL annotation and character networks, we conducted qualitative close reading to analyze the sentences filtered out by us. After screening, we discarded some texts that were too short and lacked sufficient detail for comparison. Drawing on an analysis of the existing texts, we attempted to discover implicit changes in characters between two editions that probably showed how implicit moralisation was carried out in the 1857 edition.</p>
+  </section>
+
+  <!-- Results: explain your findings. Ask Copilot to adapt the example charts to your data. -->
+  <section>
+    <h2>Results</h2>
+    <p style="text-indent: 40px;">Drawing on the datasets and methods described above, we consolidated all results and proceeded to our analysis.</p>
+    <p style="text-indent: 40px;">Through crux detection, the overall sentiment curves of the 1812 and 1857 editions are nearly identical, both fluctuating minimally around a neutral VADER score of zero. The results indicated that the two editions share an extremely similar overall sentiment arc with only marginal differences in the shapes of their respective sentiment trajectories (Figure 1). Subsequently, tale-by-tale sentiment arcs (Figure 2) are investigated and sentiment differences between parallel tales in the two editions are calculated (Figure 3). Through VADER sentiment analysis, the distribution of tale-by-tale sentiment differences is tightly clustered around a median of zero, indicating that most individual tales underwent minimal sentiment change between the two editions. This suggested that the 1857 edition does not exhibit didactic moralisation. To be more specific, the moralising intervention appears to have left no discernible trace at the level of aggregate sentiment structure.</p>
+    <figure>
+      <img src="media/F1.jpg" alt="Figure 1. Overall sentiment curves of the 1812 and 1857 editions of Brothers Grimm's Fairy Tales, showing nearly identical trajectories fluctuating around a neutral VADER score of zero.">
+      <figcaption  style="text-align: right;">Figure 1 (Average Sentiment Curves: Origin vs 1857)</figcaption>
+      <img src="media/F2.jpg" alt="Figure 2. Tale-by-tale sentiment arcs of the 1812 edition (Example of V1-01).">
+      <figcaption  style="text-align: right;">Figure 2 (Example of V1-01 in 1812 version)</figcaption>
+      <img src="media/F3.jpg" alt="Figure 3. Tale-by-tale sentiment arcs of the 1857 edition (Example of V1-01).">
+      <figcaption  style="text-align: right;">Figure 3 (Story-level Sentiment Differences: 1857 minus Origin)</figcaption>
+    </figure>
+    <p style="text-indent: 40px;">To examine the implicit moralisation in the 1857 edition through adaptation of character elements, we identified the negative sentiment valleys within each story and extracted the sentences constituting these units. Our analysis revealed that the 1857 edition employs implicit moralisation, specifically via the reassignment of agency and the displacement of villainy.</p>
+    <h2>Agent and Patient</h2>
+    <p style="text-indent: 40px;">This section compares the opening encounter scene from The Frog King in the 1812 and 1857 editions as an example.</p>
+    <figure>
+      <img src="media/F4.png" alt="Figure 4. Agent and patient distribution in the 1812 and 1857 editions of Brothers Grimm's Fairy Tales, showing shifts in agency and moral blame allocation.">
+      <figcaption  style="text-align: right;">The Frog King, or Iron Henry in the 1812 edition</figcaption>
+      <img src="media/F5.png" alt="Figure 5. Example of implicit moralisation in the 1857 edition.">
+      <figcaption  style="text-align: right;">The Frog King, or Iron Heinrich in the 1857 edition</figcaption>
+    </figure>
+    <p style="text-indent: 40px;">Despite comparable affective intensity, semantic role labelling reveals a clear shift in the agent (ARG0) of the promise-making interaction, which reorganises moral responsibility.</p>
+    <p style="text-indent: 40px;">In the 1812 edition, the princess herself bears primary agency in voluntarily opening the scope of the bargain and the frog responds by demanding intimate companionship. Her later betrayal showed a direct breach of a promise she herself initiated. The moral weight falls heavily on her reckless speech. However, in the 1857 edition, the frog became the initiating agent of negotiation. The princess only offers material goods. She does not volunteer an unlimited promise. Her agency is restricted to offering wealth, and she misinterprets the nature of the agreement rather than freely swearing an all-encompassing oath.</p>
+    <figure>
+      <img src="media/F6.png" alt="Figure 6. Character network analysis of the 1812 edition, showing character relationships and interactions.">
+      <figcaption  style="text-align: right;">The 1812 edition annotation</figcaption>
+      <img src="media/F7.png" alt="Figure 7. Character network analysis of the 1857 edition, showing character relationships and interactions.">
+      <figcaption  style="text-align: right;">The 1857 edition annotation</figcaption>
+    </figure>
+    <p style="text-indent: 40px;">This redistribution of agenthood reshapes subtle moralisation. The 1812 version moralises against reckless, open-ended vows. The 1857 version shifts the moral focus away from careless swearing and toward class prejudice and misunderstanding of duty. The princess's fault is no longer primarily that she overpromised, but that she treats the obligation as a material exchange and later rejects the frog out of contempt.</p>
+    <h2>Characters Network</h2>
+    <p style="text-indent: 40px;">Apart from differences in agent and patient roles regarding moralisation, we found that the replacement of characters also demonstrates implicit moralisation through adaptation.</p>
+    <p style="text-indent: 40px;">In this session, we focused on the changes among characters in the two editions, utilizing <em>Hansel and Gretel</em> as an example. In <em>Hansel and Gretel</em>, the 1812 edition frames the abandoning woman as the children's biological mother, whereas the 1857 edition refashions her role as a stepmother and additionally introduces the white duck as a benevolent helper. The character networks reveal this reconfiguration visually with the 1857 graph replacing the maternal node (The mother) and extending the network toward a new negative agent (The stepmother).</p>
+    <figure style="display: flex; gap: 10px;">
+      <img width="50%" src="media/F8.jpg" alt="Figure 8. Character network analysis of the 1812 edition, showing character relationships and interactions.">
+      <img width="50%" src="media/F9.jpg" alt="Figure 9. Character network analysis of the 1857 edition, showing character relationships and interactions.">
+    </figure>
+    <figcaption  style="text-align: right;">The 1812 (Yellow) and the 1857 edition (Green)</figcaption>
+    <p style="text-indent: 40px;">According to our detailed reading, the replacement of stepmother implied implicit and subtle moralization in the 1857 edition through adaptation. By relocating cruelty from a biological mother to an external stepmother, the 1857 adaptation protects the sanctified image of motherhood and redistributes blame onto a non-kin figure, while the added duck functions as a sympathetic agent that rewards the children's virtue.</p>
+    <figure>
+      <img src="media/F10.png" alt="Figure 10. Example of implicit moralisation in the 1857 edition through character replacement and network reconfiguration.">
+      <figcaption  style="text-align: right;">The <em>Hansel and Gretel</em> in 1812 edition</figcaption>
+      <img src="media/F11.png" alt="Figure 11. Example of implicit moralisation in the 1857 edition through character replacement and network reconfiguration.">
+      <figcaption  style="text-align: right;">The <em>Hansel and Gretel</em> in 1857 edition</figcaption>
+    </figure>
+    <p style="text-indent: 40px;">Based on our results, we identified two implicit moralisation strategies in the adaptation of the character elements:</p>
+    <ul>
+      <li>Reassigning Agency (ARG0) in Syntactic Reordering.</li>
+      <li>Villain Displacement</li>
+    </ul>
+  </section>
+
+  <!-- Discussion: interpret your findings and acknowledge limitations. -->
+  <section>
+    <h2>Discussion and Limitations</h2>
+    <p>Our study has some limitations. Firstly, because it relies on the English translation rather than the original German text, the changes in phrasing, syntax, and implicit moral frameworks we observed may partly reflect the translator's choices rather than simply the Brothers Grimm's revisions. Secondly, applying a modern sentiment dictionary to historical texts introduces noise due to archaic vocabulary and 19th-century stylistic conventions, leading to inaccurate results. Furthermore, automatic semantic role labeling (SRL) models inevitably produce labeling errors when parsing complex or non-standard narrative sentences. Future research could build upon this by expanding the corpus and analyzing both the original German text and the English translation to verify whether these patterns hold true in the original text.</p>
+  </section>
+
+  <!-- References: replace all sample citations, including data, software, and image credits. -->
+  <section>
+    <h2>References</h2>
+    <p style="margin-left: 0.5in; text-indent: -0.5in;">Bottigheimer, R. B. (1987). <em>Grimms” bad girls & bold boys</em>. New Haven : Yale University Press.</p>
+    <p style="margin-left: 0.5in; text-indent: -0.5in;">Hollindale, P. (1988). <em>Ideology & the children's book</em>. Thimble Press.</p>
+    <p style="margin-left: 0.5in; text-indent: -0.5in;">Hutto, C., &amp; Gilbert, E. (2014). VADER: A parsimonious rule-based model for sentiment analysis of social media text. <em>Proceedings of the International AAAI Conference on Web and Social Media, 8</em>(1), 216-225.</p>
+    <p style="margin-left: 0.5in; text-indent: -0.5in;">Stephens, J. (1992). <em>Language and ideology in children's fiction</em>. Longman.</p>
+    <p style="margin-left: 0.5in; text-indent: -0.5in;">Tatar, M. (2003). <em>The hard facts of the Grimms” fairy tales</em>. Princeton University Press.</p>
+    <p style="margin-left: 0.5in; text-indent: -0.5in;">Zipes, J. (2002). <em>The brothers grimm: From enchanted forests to the modern world</em>. Palgrave Macmillan.</p>
+  </section>
+
+  <!-- Contributions: replace the names and roles; add or remove <li> entries as needed. -->
+  <section>
+    <h2>Group Contributions</h2>
+    <ul>
+      <li>Rina Sato: researched background sources and drafted the introduction and discussion.</li>
+      <li>Candy Au: organized the sample dataset and created the visualizations.</li>
+      <li>Emile Frostlington: edited the references and checked the final page.</li>
+    </ul>
+  </section>
+
+  <script>
+    // Chart setup: dataPath points to your CSV. Keep these element IDs in sync with the HTML above.
+    const status = document.getElementById("status");
+    const chart = document.getElementById("chart");
+    const yearChart = document.getElementById("year-chart");
+    const dataPath = "data/fictional-sample-data.csv";
+
+    // Reads spreadsheet CSV, including quoted commas. For different columns, ask Copilot to update
+    // the required headers here, the field mapping below, and the charts together.
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let field = "";
+      let quoted = false;
+      let closedQuote = false;
+      text = text.replace(/^\uFEFF/, "");
+      for (let i = 0; i < text.length; i++) {
+        const character = text[i];
+        if (quoted) {
+          if (character === '"') {
+            if (text[i + 1] === '"') {
+              field += '"';
+              i++;
+            } else {
+              quoted = false;
+              closedQuote = true;
+            }
+          } else {
+            field += character;
+          }
+        } else if (character === "," || character === "\r" || character === "\n") {
+          row.push(field);
+          field = "";
+          closedQuote = false;
+          if (character !== ",") {
+            if (row.some((value) => value.trim() !== "")) rows.push(row);
+            row = [];
+            if (character === "\r" && text[i + 1] === "\n") i++;
+          }
+        } else if (character === '"' && field === "" && !closedQuote) {
+          quoted = true;
+        } else {
+          if (closedQuote || character === '"') {
+            throw new Error("Invalid CSV quoting. Export the spreadsheet as comma-separated CSV.");
+          }
+          field += character;
+        }
+      }
+      if (quoted) throw new Error("The CSV contains an unclosed quoted field.");
+      row.push(field);
+      if (row.some((value) => value.trim() !== "")) rows.push(row);
+      if (rows.length < 2) throw new Error("The CSV needs a header row and at least one data row.");
+      const headers = rows.shift().map((header) => header.trim());
+      if (headers.some((header) => !header) || new Set(headers).size !== headers.length) {
+        throw new Error("CSV column headers must be non-empty and unique.");
+      }
+      for (const header of ["collection_name", "number_of_pagodas", "estimated_year"]) {
+        if (!headers.includes(header)) throw new Error(`The CSV is missing the ${header} column.`);
+      }
+      return rows.map((values, index) => {
+        if (values.length !== headers.length) {
+          throw new Error(`CSV data record ${index + 1} has ${values.length} fields; expected ${headers.length}.`);
+        }
+        return Object.fromEntries(headers.map((header, column) => [header, values[column].trim()]));
+      });
+    }
+
+    // Maps the sample columns to chart values and checks numbers. Adapt these rules to your own data.
+    function readQuantities(data) {
+      return data.map((record, index) => {
+        const name = record.collection_name;
+        const quantity = Number(record.number_of_pagodas);
+        const year = Number(record.estimated_year);
+        if (!name || !/^\d+$/.test(record.number_of_pagodas) || !Number.isSafeInteger(quantity)) {
+          throw new Error(`CSV data record ${index + 1} needs a collection name and a non-negative whole-number count of pagodas.`);
+        }
+        if (!/^-?\d+$/.test(record.estimated_year) || !Number.isSafeInteger(year)) {
+          throw new Error(`CSV data record ${index + 1} needs an integer estimated_year.`);
+        }
+        return { name, quantity, year };
+      });
+    }
+
+    function svgElement(tag, attributes = {}, text) {
+      const element = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      for (const [name, value] of Object.entries(attributes)) {
+        element.setAttribute(name, value);
+      }
+      if (text !== undefined) element.textContent = text;
+      return element;
+    }
+
+    // Builds the bar chart. Change labels and units here, or ask Copilot for another chart type.
+    function drawChart(records) {
+      const maximum = records.reduce((max, record) => Math.max(max, record.quantity), 0);
+      const axisMaximum = Math.max(4, Math.ceil(maximum / 4) * 4);
+      const plotLeft = 190;
+      const plotRight = 650;
+      const rowHeight = 42;
+      const plotTop = 42;
+      const plotBottom = plotTop + records.length * rowHeight;
+      const svg = svgElement("svg", {
+        class: "chart-svg",
+        viewBox: `0 0 720 ${plotBottom + 55}`
+      });
+      svg.append(svgElement("title", {}, "Number of pagodas by collection"));
+      svg.append(svgElement("text", { x: 8, y: 20 }, `Number of pagodas (scale: 0 to ${axisMaximum})`));
+
+      for (let i = 0; i <= 4; i++) {
+        const x = plotLeft + (plotRight - plotLeft) * i / 4;
+        const quantity = axisMaximum * i / 4;
+        svg.append(
+          svgElement("line", { x1: x, x2: x, y1: plotTop - 8, y2: plotBottom, stroke: "#ddd" }),
+          svgElement("text", { x, y: plotBottom + 18, "text-anchor": "middle" }, quantity)
+        );
+      }
+      records.forEach(({ name, quantity }, index) => {
+        const y = plotTop + index * rowHeight + rowHeight / 2;
+        const bar = svgElement("rect", {
+          x: plotLeft,
+          y: y - 12,
+          width: (quantity / axisMaximum) * (plotRight - plotLeft),
+          height: 24,
+          class: "bar-mark",
+          tabindex: "0"
+        });
+        bar.append(svgElement("title", {}, `${name}: ${quantity} ${quantity === 1 ? "pagoda" : "pagodas"}`));
+        svg.append(
+          svgElement("text", { x: plotLeft - 12, y: y + 5, "text-anchor": "end" }, name),
+          bar,
+          svgElement("text", { x: plotRight + 10, y: y + 5 }, quantity)
+        );
+      });
+      svg.append(svgElement("text", {
+        x: (plotLeft + plotRight) / 2,
+        y: plotBottom + 44,
+        "text-anchor": "middle"
+      }, "Number of pagodas"));
+      chart.append(svg);
+    }
+
+    // Draws the scatter plot as SVG. Ask Copilot to adapt axes, labels, and points to your research question.
+    function drawYearChart(records) {
+      const svg = svgElement("svg", { class: "chart-svg", viewBox: "0 0 720 380" });
+      svg.append(svgElement("title", {}, "Number of pagodas by temple-year"));
+      const years = records.map((record) => record.year);
+      const minYear = Math.min(...years);
+      const maxYear = Math.max(...years);
+      const startYear = minYear === maxYear ? minYear - 1 : minYear;
+      const endYear = minYear === maxYear ? maxYear + 1 : maxYear;
+      const maximum = records.reduce((max, record) => Math.max(max, record.quantity), 0);
+      const axisMaximum = Math.max(4, Math.ceil(maximum / 4) * 4);
+      const x = (year) => 80 + (year - startYear) / (endYear - startYear) * 600;
+      const y = (quantity) => 310 - quantity / axisMaximum * 280;
+
+      for (let i = 0; i <= 4; i++) {
+        const quantity = axisMaximum * i / 4;
+        svg.append(
+          svgElement("line", { x1: 80, x2: 680, y1: y(quantity), y2: y(quantity), stroke: "#ddd" }),
+          svgElement("text", { x: 68, y: y(quantity) + 5, "text-anchor": "end" }, quantity)
+        );
+      }
+      const yearIntervals = Math.min(5, endYear - startYear);
+      for (let i = 0; i <= yearIntervals; i++) {
+        const year = Math.round(startYear + (endYear - startYear) * i / yearIntervals);
+        svg.append(
+          svgElement("line", { x1: x(year), x2: x(year), y1: 310, y2: 316, stroke: "#222" }),
+          svgElement("text", { x: x(year), y: 338, "text-anchor": "middle" }, year)
+        );
+      }
+      svg.append(
+        svgElement("path", { d: "M80 30 V310 H680", fill: "none", stroke: "#222" }),
+        svgElement("text", { x: 380, y: 370, "text-anchor": "middle" }, "Temple-year (estimated year)"),
+        svgElement("text", { transform: "translate(22 170) rotate(-90)", "text-anchor": "middle" }, "Number of pagodas")
+      );
+      for (const { name, year, quantity } of records) {
+        const description = `${name}: year ${year}, ${quantity} ${quantity === 1 ? "pagoda" : "pagodas"}`;
+        const point = svgElement("circle", {
+          cx: x(year), cy: y(quantity), r: 7, class: "plot-point",
+          tabindex: "0"
+        });
+        point.append(svgElement("title", {}, description));
+        svg.append(point);
+      }
+      yearChart.append(svg);
+    }
+
+    // Loads the CSV through Live Server and draws both charts, or shows an error on the page.
+    // Save your CSV and refresh the preview to load the latest data.
+    async function loadCharts() {
+      try {
+        if (location.protocol === "file:") {
+          throw new Error("Open this HTML with VS Code's Live Preview (Show Preview), not directly as a file, so it can read the CSV.");
+        }
+        const response = await fetch(dataPath, { cache: "no-store" });
+        if (!response.ok) {
+          throw new Error(`Could not load ${dataPath} (HTTP ${response.status}). Check that the CSV is in the data folder.`);
+        }
+        const records = readQuantities(parseCSV(await response.text()));
+        chart.replaceChildren();
+        yearChart.replaceChildren();
+        drawChart(records);
+        drawYearChart(records);
+        status.hidden = true;
+      } catch (error) {
+        chart.replaceChildren();
+        yearChart.replaceChildren();
+        status.textContent = `Could not display charts: ${error.message}`;
+        status.hidden = false;
+      }
+    }
+
+    // Starts loading when the page opens.
+    loadCharts();
+  </script>
+</body>
+</html>
